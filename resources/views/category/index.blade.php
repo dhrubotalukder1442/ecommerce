@@ -30,7 +30,7 @@
                             <td class="px-6 py-4 whitespace-nowrap">{{ $category->name }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">{{ $category->description }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <a href="{{ route('categories.edit', $category->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-4">Edit</a>
+                                <a href="{{ route('categories.update', $category->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-4">Edit</a>
                                 <form action="{{ route('categories.destroy', $category->id) }}" method="POST" class="inline">
                                     @csrf
                                     @method('DELETE')

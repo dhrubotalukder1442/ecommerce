@@ -37,7 +37,15 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'nullable|string',
+        ]);
+
+        $category = Category::create($validated);
+
+        return redirect()->route('categories.index')
+                         ->with('success', 'Category added successfully! ID: ' . $category->id);
     }
 
     /**
@@ -59,16 +67,29 @@ class CategoryController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+public function update(Request $request, string $id)
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'description' => 'nullable|string',
+    ]);
+
+    $category = Category::findOrFail($id);
+    $category->update($validated);
+
+    return redirect()->route('categories.index')->with('success', 'Category updated successfully!');
+}
+
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
-    }
+   public function destroy(string $id)
+{
+    $category = Category::findOrFail($id);
+    $category->delete();
+
+    return redirect()->route('categories.index')->with('success', 'Category deleted successfully!');
+}
+
 }
