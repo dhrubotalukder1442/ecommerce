@@ -9,11 +9,11 @@ Route::get('/', function () {
     return redirect('products');
     return view('welcome');
 });
-Route::get('/products', [ProductController::class, 'index'])->name('products');
+// Route::get('/products', [ProductController::class, 'index'])->name('products');
 Route::resource('products', ProductController::class);
-Route::resource('categories', CategoryController::class);
 
 Route::get('/dashboard', function () {
+    return redirect('products');
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
 
+    Route::resource('categories', CategoryController::class);
 
 });
 

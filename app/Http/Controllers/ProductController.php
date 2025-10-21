@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -12,10 +13,13 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::all();
+        // Get all categories with their products
+        $categories = Category::with('products')->get(); // Eager load products
+
+        // dd($categories->toArray());
 
         return view('product.index', [
-            'products' => $products,
+            'categories' => $categories
         ]);
     }
 
@@ -24,7 +28,11 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::pluck('id', 'name')->toArray();
+
+        return view('product.create', [
+            'categories' => $categories,
+        ]);
     }
 
     /**
@@ -32,8 +40,38 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // Validate the request
+        $request->validate([
+            'category_id'    => 'required|exists:categories,id',
+            'name'           => 'required|string|max:255',
+            'description'    => 'nullable|string',
+            'price'          => 'required|numeric|min:0',
+            'stock_quantity' => 'required|integer|min:0',
+            'image_url'      => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+        ]);
+
+        // Handle image upload if exists
+        $imagePath = null;
+        if ($request->hasFile('image_url')) {
+            $image = $request->file('image_url');
+            $imageName = time() . '_' . $image->getClientOriginalName();
+            $imagePath = $image->storeAs('products', $imageName, 'public');
+        }
+
+        // Create the product
+        Product::create([
+            'category_id'    => $request->category_id,
+            'name'           => $request->name,
+            'description'    => $request->description,
+            'price'          => $request->price,
+            'stock_quantity' => $request->stock_quantity,
+            'image_url'      => $imagePath, // store path in DB
+        ]);
+
+        // Redirect with success message
+        return redirect()->route('products.index')->with('success', 'Product added successfully!');
     }
+
 
     /**
      * Display the specified resource.

@@ -16,11 +16,13 @@
             </a>
             <ul class="flex space-x-6">
 
-                <li><a href="{{ route('products.index') }}" class="text-gray-700 hover:text-indigo-600 font-medium">Products</a></li>
-                <li><a href="{{ route('categories.index') }}" class="text-gray-700 hover:text-indigo-600 font-medium">Categories</a></li>
-                <li><a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-indigo-600 font-medium">Dashboard</a></li>
-
                 @auth
+                <li><a href="{{ route('products.index') }}" class="text-gray-700 hover:text-indigo-600 font-medium">Products</a></li>
+                @if (auth()->user()->user_group_id == 1)
+                    <li><a href="{{ route('categories.index') }}" class="text-gray-700 hover:text-indigo-600 font-medium">Categories</a></li>
+                @endif
+                {{-- <li><a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-indigo-600 font-medium">Dashboard</a></li> --}}
+
                     <form method="POST" action="{{ route('logout') }}" class="inline">
                         @csrf
                         <button type="submit" class="text-red-600 hover:text-red-800 font-medium">Logout</button>
