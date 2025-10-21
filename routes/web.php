@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('categories', CategoryController::class);
 
+
 });
 
 require __DIR__.'/auth.php';
